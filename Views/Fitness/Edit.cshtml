@@ -1,0 +1,29 @@
+@model FitnessTracker.Models.FitnessActivity
+
+<h2 style="text-align: center; color: #333;">Edit Activity</h2>
+<form method="post" style="width: 50%; margin: auto; padding: 20px; border: 1px solid #ddd; background: #f9f9f9;">
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <label style="display: block; margin-bottom: 5px;">Activity Name:</label>
+    <input type="text" name="ActivityName" value="@Model.ActivityName" required style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc;"/>
+
+    <label style="display: block; margin-bottom: 5px;">Duration (minutes):</label>
+    <input type="number" name="Duration" value="@Model.Duration" required style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc;"/>
+
+    <label style="display: block; margin-bottom: 5px;">Calories Burned:</label>
+    <input type="number" name="CaloriesBurned" value="@Model.CaloriesBurned" required style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc;"/>
+
+    <label style="display: block; margin-bottom: 5px;">Date:</label>
+    <input type="date" name="Date" value="@Model.Date.ToString("yyyy-MM-dd")" required style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc;"/>
+
+    <label style="display: block; margin-bottom: 5px;">Number of Sets:</label>
+    <input type="number" name="Sets" value="@Model.Sets" required style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc;"/>
+
+    <label style="display: block; margin-bottom: 5px;">Repetitions per Set:</label>
+    <input type="number" name="Reps" value="@Model.Reps" required style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc;"/>
+
+    <button type="submit" style="width: 100%; padding: 10px; background: #28a745; color: white; border: none; cursor: pointer;">Update</button>
+</form>
+<div style="text-align: center; margin-top: 20px;">
+        <a href="/Fitness" style="display: inline-block; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 5px;">Back to Fitness Home</a>
+</div>

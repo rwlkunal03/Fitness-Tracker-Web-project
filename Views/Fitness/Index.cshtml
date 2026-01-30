@@ -1,0 +1,40 @@
+@model List<FitnessTracker.Models.FitnessActivity>
+
+<h2 style="text-align: center; color: #333;">Fitness Activities</h2>
+
+<div style="text-align: center; margin-bottom: 20px;">
+    <a href="/Fitness/Create" style="display: inline-block; padding: 10px; background: #28a745; color: white; text-decoration: none;">Add New Activity</a>
+    <a href="/Fitness/BMI" style="display: inline-block; padding: 10px; background: #17a2b8; color: white; text-decoration: none; margin-left: 10px;">Calculate BMI</a>
+    <a href="/Fitness/Goal" style="display: inline-block; padding: 10px; background: #ff9800; color: white; text-decoration: none; margin-left: 10px;">View Gym Plan</a>
+    <a href="/Fitness/Sorting" style="display: inline-block; padding: 10px; background: #007bff; color: white; text-decoration: none; margin-left: 10px;">Sort by Date</a>
+</div>
+
+@foreach (var group in Model.GroupBy(a => a.Date.Date).OrderByDescending(g => g.Key))
+{
+    <h3 style="color: #007bff; text-align: center;">@group.Key.ToShortDateString()</h3>
+    <table style="width: 80%; margin: auto; border-collapse: collapse; border: 1px solid #ddd;">
+        <tr style="background: #f4f4f4;">
+            <th style="border: 1px solid #ddd; padding: 8px;">Activity</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Duration (mins)</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Calories Burned</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Sets</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Reps</th>
+            <th style="border: 1px solid #ddd; padding: 8px;">Actions</th>
+        </tr>
+        @foreach (var item in group)
+        {
+            <tr style="text-align: center;">
+                <td style="border: 1px solid #ddd; padding: 8px;">@item.ActivityName</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">@item.Duration</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">@item.CaloriesBurned</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">@item.Sets</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">@item.Reps</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <a href="/Fitness/Edit/@item.Id" style="color: blue; text-decoration: none;">Edit</a> |
+                    <a href="/Fitness/Delete/@item.Id" style="color: red; text-decoration: none;">Delete</a>
+                </td>
+            </tr>
+        }
+    </table>
+    <br />
+}

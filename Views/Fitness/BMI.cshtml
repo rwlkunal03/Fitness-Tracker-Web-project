@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "BMI Calculator";
+}
+
+<h2 style="text-align: center; color: #333;">BMI Calculator</h2>
+
+<form method="post" style="width: 50%; margin: auto; padding: 20px; border: 1px solid #ddd; background: #f9f9f9;">
+    <label style="display: block; margin-bottom: 5px;">Height (in cm ):</label>
+    <input type="number" name="Height" step="0.1" required style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc;"/>
+
+    <label style="display: block; margin-bottom: 5px;">Weight (in kg ):</label>
+    <input type="number" name="Weight" step="0.1" required style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc;"/>
+
+    <button type="submit" style="width: 100%; padding: 10px; background: #007bff; color: white; border: none; cursor: pointer;">Calculate BMI</button>
+</form>
+
+@if (ViewData["BMI"] != null)
+{
+    <h3 style="text-align: center; margin-top: 20px;">Your BMI: @ViewData["BMI"]</h3>
+    <p style="text-align: center; font-size: 18px; color: @ViewData["Color"];">@ViewData["Category"]</p>
+}
+<div style="text-align: center; margin-top: 20px;">
+        <a href="/Fitness" style="display: inline-block; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 5px;">Back to Fitness Home</a>
+</div>
